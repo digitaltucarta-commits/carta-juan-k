@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamburguesas Juan K | La Ceiba - Cúcuta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="build/css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-marca sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="logo-badge">JK</span>
+        HAMBURGUESAS <span>JUAN K</span>
+      </a>
+      <button class="btn btn-brasa position-relative px-3 py-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#panelCarrito">
+        <i class="bi bi-bag-fill me-1"></i> Mi Pedido
+        <span id="contadorCarrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          0
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-brasa text-center">
+    <div class="container">
+      <span class="badge badge-anio rounded-pill px-3 py-2 mb-3">
+        <i class="bi bi-fire me-1"></i> Tradición Cucuteña en La Ceiba
+      </span>
+      <h1 class="fw-bold mb-3">El Sabor Clásico de <span>Juan K</span></h1>
+      <p class="lead text-light opacity-75 mx-auto mb-4" style="max-width: 580px;">
+        Hamburguesas generosas, perros especiales y picadas para compartir. Arma tu pedido en segundos y envíalo directo a nuestro WhatsApp.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#menu" class="btn btn-brasa btn-lg px-4 py-2">Ver Carta</a>
+        <a href="#ubicacion" class="btn btn-outline-light btn-lg px-4 py-2">Cómo Llegar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de diferenciales -->
+  <section class="barra-sellos py-3">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-4 sello-item">
+          <strong>+1.000 Reseñas</strong>
+          Favoritos en Cúcuta
+        </div>
+        <div class="col-4 sello-item">
+          <strong>Domicilios Directos</strong>
+          Sin intermediarios ni demoras
+        </div>
+        <div class="col-4 sello-item">
+          <strong>La Ceiba</strong>
+          Av. 3E #1-128, Cúcuta
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main id="menu" class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+      <div>
+        <span class="text-warning small fw-bold text-uppercase">Carta Digital</span>
+        <h2 class="fw-bold mb-0">Elige tu Pedido</h2>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn-filtro activo" onclick="filtrarMenu('todos', this)">Todo</button>
+        <button class="btn-filtro" onclick="filtrarMenu('burgers', this)">Hamburguesas</button>
+        <button class="btn-filtro" onclick="filtrarMenu('perros', this)">Perros y Picadas</button>
+        <button class="btn-filtro" onclick="filtrarMenu('bebidas', this)">Bebidas</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="gridProductos">
+      <!-- Burger 1 -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="burgers">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <span class="etiqueta-top"><i class="bi bi-star-fill me-1"></i> La de la Casa</span>
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Especial Juan K">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Especial Juan K</h5>
+            <p class="card-text flex-grow-1">Doble carne a la parrilla, doble queso fundido, tocineta crocante, jamón, ripio de papa y salsas de la casa.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$28.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Especial Juan K', 28000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burger 2 -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="burgers">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" alt="Súper Mixta">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Súper Mixta</h5>
+            <p class="card-text flex-grow-1">Carne de res y pechuga a la plancha, doble queso, cebolla caramelizada, vegetales frescos y salsa tártara.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$25.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Súper Mixta', 25000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burger 3 -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="burgers">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80" alt="Clásica Juan K">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Clásica Juan K</h5>
+            <p class="card-text flex-grow-1">Carne artesanal, queso amarillo, lechuga, tomate, ripio de papa y combinación tradicional de salsas.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$19.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Clásica Juan K', 19000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perro -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="perros">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <span class="etiqueta-top"><i class="bi bi-fire me-1"></i> Más Pedido</span>
+            <img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=700&q=80" alt="Perro Especial Juan K">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Perro Especial Juan K</h5>
+            <p class="card-text flex-grow-1">Salchicha americana, tocineta picada, queso fundido gratinado, maicitos y salsa de piña de la casa.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$18.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Perro Especial Juan K', 18000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Picada -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="perros">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <span class="etiqueta-top">Para Compartir</span>
+            <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=700&q=80" alt="Salchipapa Gratinada">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Salchipapa Gratinada</h5>
+            <p class="card-text flex-grow-1">Papas a la francesa crocantes con salchicha ranchera, pollo desmechado, tocineta y doble queso gratinado.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$26.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Salchipapa Gratinada', 26000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bebida -->
+      <div class="col-md-6 col-lg-4 item-menu" data-categoria="bebidas">
+        <div class="card card-producto h-100">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" alt="Limonada Cerezada">
+          </div>
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="card-title">Limonada Cerezada</h5>
+            <p class="card-text flex-grow-1">Bebida natural frappé refrescante, ideal para acompañar cualquier combo de la carta.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+              <span class="precio">$9.000</span>
+              <button class="btn btn-brasa px-3 py-2" onclick="agregarProducto('Limonada Cerezada', 9000)">
+                <i class="bi bi-plus-lg"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ubicación y Horarios -->
+  <footer id="ubicacion" class="footer-local py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-7 text-center text-md-start">
+          <h4 class="text-white fw-bold mb-2">Visítanos en La Ceiba</h4>
+          <p class="mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Av. 3E #1-128, Barrio La Ceiba - Cúcuta, Norte de Santander</p>
+          <p class="small mb-0"><i class="bi bi-clock-fill text-warning me-2"></i>Todos los días: 11:00 a.m. - 10:30 p.m.</p>
+        </div>
+        <div class="col-md-5 text-center text-md-end">
+          <a href="https://maps.google.com/?q=Hamburguesas+Juan+K+Av+3E+1-128+Cucuta" target="_blank" class="btn btn-outline-warning px-4 py-2">
+            <i class="bi bi-map me-1"></i> Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aviso flotante -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="avisoAgregado" class="toast align-items-center text-bg-dark border-warning" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="textoAviso">
+          Producto agregado al pedido.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel lateral del Carrito -->
+  <div class="offcanvas offcanvas-end offcanvas-carrito" tabindex="-1" id="panelCarrito">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title fw-bold">Tu Pedido</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="listaCarrito" class="flex-grow-1">
+        <p class="text-secondary">Aún no has agregado productos.</p>
+      </div>
+
+      <div class="border-top border-secondary pt-3 mt-3">
+        <div class="mb-2">
+          <label for="nombreCliente" class="form-label small">Tu nombre</label>
+          <input type="text" id="nombreCliente" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Ej: Cristian">
+        </div>
+        <div class="mb-3">
+          <label for="direccionCliente" class="form-label small">Dirección o Mesa</label>
+          <input type="text" id="direccionCliente" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Ej: Barrio La Ceiba Calle 5 #...">
+        </div>
+        <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+          <span>Total:</span>
+          <span id="totalCarrito" class="text-warning">$0</span>
+        </div>
+        <button class="btn btn-brasa w-100 py-2" onclick="enviarWhatsApp()">
+          <i class="bi bi-whatsapp me-1"></i> Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="src/js/carrito.js"></script>
+</body>
+</html>
